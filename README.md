@@ -43,6 +43,7 @@ The original dataset was sourced from Kaggle. Verify the source dataset's licenc
 ├── notebooks/              # Notebook entry point
 ├── src/
 │   ├── data.py              # Loading and validation
+│   ├── eda.py               # Data profile and correlation analysis
 │   ├── modeling.py          # Preprocessing, CV, evaluation
 │   ├── visualization.py     # Charts
 │   └── main.py              # CLI entry point
@@ -71,9 +72,11 @@ Run tests with `pytest`.
 
 ## Generated outputs
 
+- `reports/data_profile.json`
 - `reports/metrics.json`
 - `reports/permutation_importance.csv`
 - `reports/holdout_predictions.csv`
+- `reports/figures/correlation_matrix.png`
 - `reports/figures/predicted_vs_actual.png`
 - `reports/figures/permutation_importance.png`
 
