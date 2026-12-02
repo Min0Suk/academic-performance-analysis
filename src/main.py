@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import json
 from .data import load_dataset
+from .eda import generate_eda_outputs
 from .modeling import evaluate_models
 from .visualization import save_evaluation_plots
 
@@ -14,6 +15,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=ROOT / "reports")
     args = parser.parse_args()
     frame = load_dataset(args.data)
+    generate_eda_outputs(frame, args.output)
     result = evaluate_models(frame, args.output)
     save_evaluation_plots(result["actual"], result["predicted"],
                           result["importance"], args.output / "figures")
